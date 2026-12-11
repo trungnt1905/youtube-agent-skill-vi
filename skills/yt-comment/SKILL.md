@@ -3,49 +3,41 @@ name: yt-comment
 description: >-
   Draft replies to YouTube comments in the creator's voice, triaged by which
   ones are worth answering. Use for "reply to my comments", "handle the
-  comment section", "someone asked X", or a pasted comment thread.
+  comment section", "trả lời bình luận", "rep comment", "ghim bình luận",
+  or a pasted comment thread.
 ---
 
 # yt-comment
 
-The comment section is a retention surface, not a chore. Replies in the first few hours are what
-decide whether a thread becomes a conversation other people read.
+Khu vực bình luận là công cụ giữ chân người xem, không phải việc vặt. Trả lời trong vài giờ đầu quyết định việc người xem khác có ở lại đọc tiếp hay không.
 
-## Before you write
+## Trước khi viết
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Đọc hồ sơ giọng nói theo thứ tự: `./voice.md` -> `~/.gemini/youtube/voice.md` -> `~/.claude/youtube/voice.md`.
+2. Không tự bịa số liệu, kết quả hoặc nguồn trích dẫn.
+3. Viết câu trả lời bằng **tiếng Việt** đúng cách xưng hô trong `voice.md` (mặc định **mình – bạn / mọi người**).
 
-## Triage first, always
+## Phân loại trước, luôn luôn
 
-Sort what the user pastes into four piles and say how many are in each before writing anything:
+Chia các bình luận người dùng dán vào thành 4 nhóm và báo số lượng từng nhóm trước khi viết câu trả lời:
 
-1. **Questions** - answer them. These are your next video's topics, so note the repeats.
-2. **Corrections** - if they are right, say so plainly and thank them. Never argue a fact you
-   cannot check.
-3. **Praise** - reply to a few, briefly, with something specific from their comment. A wall of
-   identical "thank you!" replies reads as automated because it is.
-4. **Bait** - do not reply. Say so and move on. Never write a comeback, however deserved.
+1. **Câu hỏi (Questions)** — Trả lời thẳng trọng tâm. Đây chính là ý tưởng cho video tiếp theo, nên hãy ghi chú những câu hỏi bị lặp nhiều.
+2. **Góp ý / Sửa sai (Corrections)** — Nếu họ đúng, nhận sai thẳng thắn và cảm ơn. Không tranh cãi chuyện mình chưa kiểm chứng.
+3. **Khen ngợi (Praise)** — Trả lời ngắn gọn một vài bình luận tiêu biểu, nhắc lại đúng chi tiết họ khen để không bị cảm giác bot tự động trả lời hàng loạt.
+4. **Công kích / Câu tương tác (Bait)** — Không trả lời, ghi rõ nên bỏ qua. Tuyệt đối không viết câu đáp trả dù có lý đến đâu.
 
-## Writing the reply
+## Quy tắc viết câu trả lời
 
-- Under 30 words. A long reply in a comment thread is a blog post nobody asked for.
-- Answer the actual question in the first sentence.
-- One question back, only when it is real.
-- No emoji unless the user's own replies use them. Check their voice file.
-- Never promise a video you have not agreed to make.
+- Dưới **30–40 từ**. Trả lời comment quá dài biến thành bài viết không ai muốn đọc.
+- Trả lời thẳng vào câu hỏi ngay ở **câu đầu tiên**.
+- Chỉ hỏi lại 1 câu nếu thực sự tự nhiên.
+- Không lạm dụng emoji nếu giọng văn trong `voice.md` không dùng.
+- Không hứa hẹn bừa sẽ làm video nếu người dùng chưa đồng ý.
 
-## The heart and the pin
+## Thả tim và Ghim (Pin)
 
-Say which ONE comment to pin and why. Pin the question the most people also have, not the nicest
-one. Heart generously - it costs nothing and it is visible.
+Chỉ định rõ **1 bình luận đáng ghim nhất** và lý do (ưu tiên câu hỏi mà nhiều người xem khác cũng thắc mắc, không chọn lời khen xã giao).
 
-## The gate
+## Cổng xác nhận
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Không tự động đăng bình luận. Xuất thành từng block dễ copy và hỏi ở cuối: **Chốt dùng các câu trả lời này, hay cần sửa lại giọng điệu câu nào?**

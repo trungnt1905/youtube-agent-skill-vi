@@ -3,37 +3,38 @@ name: yt-edit
 description: >-
   Turn a raw recording's transcript into an edit decision list - dead air,
   filler cues and retakes, with timecodes. Use for "edit this", "cut the
-  dead space", "tighten this video", "I rambled", or any request to shorten
-  footage from a transcript.
+  dead space", "tighten this video", "I rambled", "cắt khoảng lặng",
+  "dựng video", "lọc đoạn thừa", or any request to shorten footage from a transcript.
 ---
 
 # yt-edit
 
-An edit decision list from a timestamped transcript. It prints the cuts. You apply them.
+Biến bản transcript có mốc thời gian thành danh sách cắt dựng (Edit Decision List - EDL). Tool in ra timecode cần cắt, bạn áp dụng vào phần mềm dựng (CapCut, Premiere, DaVinci...).
 
-```bash
-python3 deadair.py transcript.srt              # srt, vtt or whisper json
-python3 deadair.py transcript.srt --floor 0.35 --json
+```powershell
+python deadair.py transcript.srt              # hỗ trợ .srt, .vtt hoặc whisper .json
+python deadair.py transcript.srt --floor 0.35 --json
 ```
 
-No transcript yet? Ask for one, or produce one first - `whisper`, `faster-whisper`, or the caption
-track YouTube generates on an unlisted upload all work. Do not guess at timings.
+*(Trên Windows nếu `python` chưa nhận PATH mới, dùng `"$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"`.)*
 
-## What it finds
+Chưa có file transcript? Hỏi người dùng hoặc hướng dẫn tạo trước bằng `whisper`, `faster-whisper` (với `--language vi` cho tiếng Việt), CapCut export `.srt`, hoặc tải file phụ đề tự động khi upload video ở chế độ Không công khai (Unlisted) trên YouTube. Không bao giờ tự đoán mốc thời gian.
 
-- **DEAD** - gaps longer than the floor, trimmed from the MIDDLE so both sides keep a breath.
-  Cutting flush against speech is what makes a tightened take sound gasping.
-- **FILLER** - cues that are nothing but "um", "so yeah", "basically".
-- **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
-  the literal previous cue, because most retakes have an "um" between the two attempts.
+## Những gì `deadair.py` tìm ra
 
-## What it will not do
+- **DEAD** — Khoảng lặng dài hơn ngưỡng `--floor` (mặc định 0.45s), tự chừa lại một khoảng thở ở hai đầu để câu cắt không bị gấp/nghẹt tiếng.
+- **FILLER** — Đoạn chỉ chứa từ đệm tiếng Việt hoặc tiếng Anh (`à`, `ờ`, `ừm`, `thì`, `kiểu`, `nói chung là`, `um`, `basically`...).
+- **REPEAT** — Câu nói bị lặp/nói lại từ đầu (đã hỗ trợ tiếng Việt có dấu; tự bỏ qua câu đệm như "ừm/à" nằm giữa 2 lần quay lại).
 
-It does not touch media. It has no opinion about your B-roll. A 40% cut on the report is a 40% cut
-of SPEECH, and if the video has a long silent demo in it that number is wrong - check the report
-against the footage before you trust the runtime at the bottom.
+## Giới hạn của công cụ
 
-## The gate
+- Script **không chỉnh sửa file video/audio gốc**, và không biết bạn đang chèn B-roll hay quay màn hình im lặng.
+- Tỷ lệ phần trăm cắt giảm ở cuối báo cáo là tỷ lệ của **thời lượng lời nói**, nếu video có đoạn demo im lặng dài thì phải đối chiếu lại với footage trước khi tin vào thời lượng đầu ra.
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## Kết quả bàn giao
+
+Trình bày bảng tóm tắt các điểm cắt (hoặc nhóm các đoạn cần cắt nhiều nhất trước), tổng thời gian rút gọn được, và lưu ý nếu có đoạn khoảng lặng dài có thể là demo màn hình.
+
+## Cổng xác nhận
+
+Không tự động sửa file media. Kết thúc với câu hỏi: **Bạn muốn giữ ngưỡng cắt này để áp dụng, hay chỉnh lại `--floor`?**

@@ -14,13 +14,20 @@ tail, a mobile one can lose the subject.
 """
 import json, re, sys, os
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
-         "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
+         "secret","revolutionary","mindblowing","epic","perfect","complete","everything",
+         "tuyệt","đỉnh","khủng","siêu","hoàn","hảo","đột","phá","chấn","động"}
+VAGUE_PHRASES = re.compile(r"\b(tuyệt vời|đỉnh cao|khủng khiếp|bí mật|hoàn hảo|tất cả|bất ngờ|chấn động|đột phá|hay nhất)\b", re.I)
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+        "this","that","it","how","what","why",
+        "của","và","là","cho","trong","trên","với","về","những","các","một","này","đó",
+        "cách","làm","sao","tại","gì","khi","để","thì","mà","bạn","mình","tôi"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t): return re.findall(r"[\w']+", t.lower())
 
 def check(title, thumb=None):
     t = title.strip()
@@ -35,7 +42,7 @@ def check(title, thumb=None):
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
-    v = [w for w in words(t) if w in VAGUE]
+    v = sorted(set([w for w in words(t) if w in VAGUE] + [m.group(0).lower() for m in VAGUE_PHRASES.finditer(t)]))
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
@@ -69,11 +76,11 @@ def main():
     if "--title" in a:
         rows = [check(a[a.index("--title") + 1], thumb)]
     elif a and os.path.exists(a[0]):
-        rows = [check(l, thumb) for l in open(a[0]).read().splitlines() if l.strip()]
+        rows = [check(l, thumb) for l in open(a[0], encoding="utf-8", errors="replace").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1)
     rows.sort(key=lambda r: -r["score"])
-    if as_json: print(json.dumps(rows, indent=1)); return
+    if as_json: print(json.dumps(rows, indent=1, ensure_ascii=False)); return
     for r in rows: show(r)
     print()
 

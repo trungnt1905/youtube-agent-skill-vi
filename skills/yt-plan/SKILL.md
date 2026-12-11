@@ -3,44 +3,35 @@ name: yt-plan
 description: >-
   Plan a week or a month of YouTube uploads - what to post, when, and in
   what order, sized to the creator's actual capacity. Use for "plan my
-  week", "content calendar", "what should I post", "I have no idea what to
-  make next".
+  week", "content calendar", "what should I post", "lên lịch đăng",
+  "kế hoạch nội dung", "tuần này quay gì", "chưa biết làm chủ đề gì".
 ---
 
 # yt-plan
 
-A plan that does not fit the week is a list of regrets. Ask two questions before writing anything:
-**how many hours do you actually have**, and **what is already half-made**.
+Một lịch đăng không vừa với quỹ thời gian thực tế chỉ là danh sách để bỏ dở. Hỏi 2 câu trước khi lập lịch: **tuần này bạn có thực sự bao nhiêu giờ để làm video**, và **đã có nguyên liệu/ý tưởng nào làm dở chưa**?
 
-## Before you write
+*(Nếu người dùng chưa chốt chủ đề kênh như ghi chú trong `voice.md`, có thể gợi ý nhanh 2–3 hướng chủ đề/ngách phù hợp với thế mạnh của họ hoặc kết hợp `/yt-viral` trước khi xếp lịch.)*
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+## Trước khi viết
 
-## The shape of a week
+1. Đọc hồ sơ giọng nói theo thứ tự: `./voice.md` -> `~/.gemini/youtube/voice.md` -> `~/.claude/youtube/voice.md`.
+2. Không tự bịa số liệu hay kết quả.
+3. Trình bày bằng **tiếng Việt**, giữ cách xưng hô `mình – bạn / mọi người` trong các tiêu đề/ý tưởng gợi ý.
 
-- **One anchor.** The video the week is for. It gets the most time and it goes out on the day the
-  channel's own analytics say is best - ask for that, do not assume Tuesday.
-- **One cheap one.** Built from something that exists: a clip, a reaction, a follow-up to the
-  comment that got the most replies last week.
-- **Shorts from the anchor.** Three, cut from the long video, not written separately. `/yt-shorts`
-  finds them.
+## Cấu trúc 1 tuần bền vững
 
-Three uploads on a seven-day week, not seven. A plan that posts daily is not a plan anyone
-recognises, and the empty days are what make the filled ones survive a bad week.
+- **1 video trụ cột (Anchor).** Video dài chính của tuần, đầu tư thời gian nhiều nhất, đăng vào ngày mà analytics kênh báo hiệu quả nhất (hỏi người dùng, không tự đoán đại thứ Ba).
+- **1 video chi phí thấp (Cheap one).** Tận dụng thứ đã có sẵn: phản hồi câu hỏi nổi bật từ bình luận tuần trước, cập nhật nhanh tin mới, hoặc demo ngắn.
+- **3 Shorts cắt từ video trụ cột.** Cắt ra từ video dài chứ không viết kịch bản riêng tốn sức — dùng `/yt-shorts` để trích đoạn.
 
-## What to hand back
+Tối đa ~3–5 lượt đăng trong 7 ngày, không ép đăng mỗi ngày 1 video dài khiến kiệt sức.
 
-A table: day, format, working title, the one sentence it promises, and what already exists for it.
-Then the honest line at the bottom - how many hours this costs, and what to drop first if the week
-goes wrong.
+## Kết quả bàn giao
 
-## The gate
+Xuất bảng gồm: **Ngày | Định dạng | Tiêu đề nháp | Lời hứa 1 câu của video | Nguyên liệu đã có**.
+Dòng chốt bên dưới: **Tổng số giờ ước tính cần bỏ ra** và **nếu tuần này bận đột xuất thì nên bỏ hạng mục nào đầu tiên**.
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## Cổng xác nhận
+
+Không tự động lên lịch đăng. Kết thúc với câu hỏi: **Chốt lịch tuần này để viết kịch bản video chính, hay cần điều chỉnh lại số giờ?**

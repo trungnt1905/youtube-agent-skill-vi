@@ -3,46 +3,35 @@ name: yt-audit
 description: >-
   Audit a YouTube channel end to end - packaging, consistency, the first
   fifteen seconds, and what to fix first. Use for "audit my channel", "why
-  isn't my channel growing", "review my videos", or a pasted channel URL.
+  isn't my channel growing", "review my videos", "kiểm tra kênh",
+  "tại sao kênh ít view", "đánh giá kênh youtube", or a pasted channel URL.
 ---
 
 # yt-audit
 
-An audit that lists twenty problems is a way of avoiding the one that matters. This ends in ONE fix.
+Một bản đánh giá liệt kê 20 lỗi chỉ khiến người làm kênh bị ngợp và không sửa được cái nào. Bài audit này kết thúc bằng **MỘT điểm cần sửa quan trọng nhất**.
 
-## Before you write
+## Trước khi đánh giá
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Đọc hồ sơ giọng nói theo thứ tự: `./voice.md` -> `~/.gemini/youtube/voice.md` -> `~/.claude/youtube/voice.md`. Nếu chưa có thông tin kênh, có thể hỏi xin URL kênh hoặc danh sách 10 video gần nhất (hoặc dùng `yt-dlp --flat-playlist -J` nếu người dùng đưa URL kênh công khai).
+2. Không tự bịa số liệu hay nhận xét chung chung vô căn cứ.
 
-## What to look at, in this order
+## Thứ tự kiểm tra
 
-1. **The last ten titles, as a set.** Read them as a list, the way the channel page shows them. Do
-   they promise different things? Run them through `../yt-package/title.py`. A channel where every
-   title is the same shape has a format problem, not a title problem.
-2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
-   that size, that is the fix and nothing else matters yet.
-3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
-4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
-   month is worse than one a fortnight forever.
-5. **The retention shape**, if they can export it. `/yt-retention`.
+1. **10 tiêu đề gần nhất, đặt cạnh nhau.** Nhìn giống như trang chủ kênh: các video có hứa những điều đủ khác nhau và rõ ràng không? Chạy thử qua `../yt-package/title.py`. Nếu 10 tiêu đề giống hệt một khuôn sáo, vấn đề nằm ở định dạng nội dung chứ không chỉ ở chữ.
+2. **Thumbnail ở kích thước nhỏ (cỡ điện thoại).** Thu nhỏ lại để kiểm tra: chữ có đọc nổi không, chủ thể có tách nền không? Nếu 3+ thumbnail bị rối/mờ chữ ở cỡ nhỏ thì đó là việc phải sửa ngay.
+3. **15 giây đầu của 3 video mới nhất.** Lấy transcript đoạn mở đầu chấm qua `../yt-script/hookscore.py`. Đây là nơi phần lớn kênh mới bị mất người xem.
+4. **Nhịp độ đăng video.** Không phải đăng nhiều, mà là **ĐỀU ĐẶN**. Đăng 6 video trong 1 tuần rồi mất hút 1 tháng tệ hơn nhiều so với đều đặn 1 video mỗi tuần.
+5. **Biểu đồ Retention (nếu có CSV).** Dùng quy trình của `/yt-retention`.
 
-## What to hand back
+## Kết quả bàn giao (Tiếng Việt)
 
-- The single biggest fix, named, with what to do this week.
-- Three things that are already working, so they do not break them. Be specific; "your energy is
-  good" is not an observation.
-- What NOT to do yet, and why.
+- **1 điểm nghẽn lớn nhất** được gọi tên rõ ràng, kèm việc cụ thể cần làm ngay trong tuần này.
+- **3 điểm đang làm tốt** (phải cụ thể, không khen xã giao kiểu *"năng lượng bạn tốt"*).
+- **Những thứ CHƯA NÊN làm lúc này** và lý do để tránh phân tâm.
 
-Never open an audit with praise you do not mean, and never end one with a list of twenty things.
+Không mở đầu bằng lời khen giả tạo, và không kết thúc bằng danh sách 20 đầu việc.
 
-## The gate
+## Cổng xác nhận
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Không tự động chỉnh sửa kênh. Kết thúc với câu hỏi: **Bạn muốn bắt tay xử lý ngay điểm nghẽn này (ví dụ qua `/yt-package` hoặc `/yt-script`), hay muốn xem sâu thêm phần nào khác?**

@@ -16,34 +16,42 @@ all. Treat a low score as a reason to look again, never a high score as a promis
 """
 import json, os, re, sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
+with open(os.path.join(HERE, "hooks.json"), encoding="utf-8") as fh:
+    FORMULAS = json.load(fh)["hooks"]
 
 FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
-          "guys","hey","welcome","today","video","subscribe","channel"}
+          "guys","hey","welcome","today","video","subscribe","channel",
+          "kiểu","nhé","nha","ạ","chào","hôm","nay","đăng","ký","kênh","xin"}
+FILLER_PHRASES = re.compile(r"\b(thực ra|cơ bản là|xin chào|hôm nay|đăng ký kênh|mọi người ơi)\b", re.I)
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","changer","secret",
-         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
-CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
-YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
-CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
+         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable",
+         "tuyệt","đỉnh","khủng","siêu","bá","thần","hoàn","hảo","đột","phá"}
+VAGUE_PHRASES = re.compile(r"\b(tuyệt vời|đỉnh cao|khủng khiếp|bí mật|thần thánh|hoàn hảo|đột phá|hay nhất|bất ngờ)\b", re.I)
+CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|h|triệu|tỷ|nghìn|ngàn)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year|giây|phút|giờ|ngày|tuần|tháng|năm|đồng|vnđ)s?)\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|bạn|các bạn|mọi người|người xem|anh em)\b", re.I)
+STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead|mất|phí|lãng phí|bỏ cuộc|thất bại|lỗi|hỏng|tụt|chết|rủi ro|trước khi|đừng|ngừng|không bao giờ|sai lầm)\b", re.I)
+CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually|tại sao|vì sao|làm sao|làm thế nào|cách nào|điều gì|cái gì|nhưng|trừ khi|lý do|bí quyết|thực chất|ít ai|hiếm ai)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+def words(t): return re.findall(r"[\w'%$.]+", t.lower())
 
 def specificity(t):
     w = words(t)
     if not w: return 0
     nums = len(CONCRETE.findall(t))
-    vague = sum(1 for x in w if x in VAGUE)
-    filler = sum(1 for x in w if x in FILLER)
-    s = 34 + nums * 22 - vague * 16 - filler * 5
+    vague = sum(1 for x in w if x in VAGUE) + len(VAGUE_PHRASES.findall(t))
+    filler = sum(1 for x in w if x in FILLER) + len(FILLER_PHRASES.findall(t))
+    s = 34 + nums * 22 - vague * 14 - filler * 5
     # proper nouns that are not sentence-initial read as named things
     s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
     return max(0, min(100, s))
 
 def address(t):
     n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
+    first = 30 if YOU.search(" ".join(t.split()[:8])) else 0
     return max(0, min(100, 26 + n * 20 + first))
 
 def stakes(t):
@@ -54,16 +62,18 @@ def curiosity(t):
     n = len(CURIOSITY.findall(t))
     q = 18 if t.strip().endswith("?") else 0
     # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
+    closed = -18 if re.search(r"\b(because|so that|which means|bởi vì|vì thế|nên là|tức là)\b", t, re.I) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
 
 def brevity(t):
     n = len(words(t))
     if n == 0: return 0
-    # 9-24 words is the band a spoken hook lands in at ~150wpm inside 10 seconds
-    if 9 <= n <= 24: return 100
-    if n < 9:  return max(30, 100 - (9 - n) * 11)
-    return max(10, 100 - (n - 24) * 7)
+    # Vietnamese syllables run ~12-34 tokens in 10 seconds at ~160 wpm; English is 9-24 words
+    has_vi = any(ord(c) > 127 for c in t)
+    lo, hi = (12, 34) if has_vi else (9, 24)
+    if lo <= n <= hi: return 100
+    if n < lo:  return max(30, 100 - (lo - n) * 10)
+    return max(10, 100 - (n - hi) * 6)
 
 PROPS = [("SPECIFICITY", specificity), ("ADDRESS", address), ("STAKES", stakes),
          ("CURIOSITY", curiosity), ("BREVITY", brevity)]
@@ -95,11 +105,11 @@ def report(t, parts, verdict, name, hits):
     print(f"    weakest      {low} - {FIX[low]}")
 
 FIX = {
- "SPECIFICITY": "swap one adjective for a number, a name or a date",
- "ADDRESS": "say 'you' in the first six words",
- "STAKES": "name what it costs them to keep doing it the current way",
- "CURIOSITY": "cut the half of the sentence that answers itself",
- "BREVITY": "9 to 24 words. Read it out loud and stop where you run out of breath",
+ "SPECIFICITY": "thay tính từ chung chung bằng con số, tên cụ thể hoặc mốc thời gian",
+ "ADDRESS": "nhắc trực tiếp 'bạn' / 'mọi người' ngay trong 6-8 từ đầu",
+ "STAKES": "nêu rõ cái giá phải trả nếu người xem tiếp tục làm cách cũ",
+ "CURIOSITY": "cắt bỏ nửa câu tự giải đáp để giữ khoảng trống tò mò",
+ "BREVITY": "gọn trong 12-34 âm tiết (~10 giây nói). Đọc thành tiếng và ngắt ở chỗ hết hơi",
 }
 
 def main():
@@ -109,7 +119,7 @@ def main():
     if "--hook" in a:
         lines = [a[a.index("--hook") + 1]]
     elif a and os.path.exists(a[0]):
-        lines = [l for l in open(a[0]).read().splitlines() if l.strip()]
+        lines = [l for l in open(a[0], encoding="utf-8", errors="replace").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1 if not a else 0)
     out = []
@@ -119,7 +129,7 @@ def main():
                     "band": band(verdict), "formula": name, "matched": hits})
     out.sort(key=lambda r: -r["verdict"])
     if as_json:
-        print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1)); return
+        print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1, ensure_ascii=False)); return
     for r in out:
         report(r["hook"], r["properties"], r["verdict"], r["formula"], r["matched"])
     if len(out) > 1:

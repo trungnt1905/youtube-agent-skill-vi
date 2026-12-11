@@ -16,9 +16,9 @@
    "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
    "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
    "match": [
-    "\\b\\d+(\\.\\d+)?\\s?%",
-    "\\b\\d+ (out of|in) \\d+\\b",
-    "\\b\\d{2,}(,\\d{3})+\\b"
+    "\\b\\d+(\\.\\d+)?\\s?(%|phần trăm)",
+    "\\b\\d+ (out of|in|trên) \\d+\\b",
+    "\\b\\d{2,}([.,]\\d{3})+\\b"
    ]
   },
   {
@@ -29,8 +29,11 @@
    "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
    "match": [
     "\\bthis (channel|guy|creator|account)\\b",
+    "\\b(kênh|người|bạn|tài khoản) này\\b",
     "\\bwent from .* to\\b",
-    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+    "\\btừ .* lên .*\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b",
+    "\\b(chỉ )?trong \\d+ (tuần|tháng|năm|ngày)\\b"
    ]
   },
   {
@@ -42,7 +45,9 @@
    "match": [
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
-    "\\bstop (doing )?\\b"
+    "\\b(sai lầm|lý do|lỗi) (mà )?(hầu hết|nhiều người|bạn|ai cũng)\\b",
+    "\\bbạn (đang|vẫn) (làm sai|mắc)\\b",
+    "\\b(stop (doing )?|dừng ngay|bỏ ngay)\\b"
    ]
   },
   {
@@ -54,7 +59,10 @@
    "match": [
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
-    "\\bnobody (tells|talks about)\\b"
+    "\\bnobody (tells|talks about)\\b",
+    "\\b(ai cũng|mọi người đều) (nói|nghĩ|tưởng)\\b",
+    "\\b(hoàn toàn )?sai lầm\\b",
+    "\\b(ít ai|chẳng ai) nói với bạn\\b"
    ]
   },
   {
@@ -66,7 +74,10 @@
    "match": [
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
-    "\\bon screen\\b"
+    "\\bon screen\\b",
+    "\\b(mình|tôi) sẽ (cho bạn xem|chỉ cho bạn|tiết lộ)\\b",
+    "\\bđây (chính )?là\\b",
+    "\\btrên màn hình\\b"
    ]
   },
   {
@@ -77,7 +88,8 @@
    "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
-    "\\bnumber one\\b"
+    "\\bnumber one\\b",
+    "\\b(cách |thứ )?(nhanh nhất|tốt nhất|dễ nhất|tệ nhất|duy nhất|số 1)\\b"
    ]
   },
   {
@@ -89,7 +101,10 @@
    "match": [
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
-    "\\bunder \\d+\\b"
+    "\\bunder \\d+\\b",
+    "\\b(chỉ )?trong \\d+ (giây|phút|giờ)\\b",
+    "\\b(trước khi hết|cuối) video này\\b",
+    "\\bdưới \\d+ (giây|phút|giờ)\\b"
    ]
   },
   {
@@ -101,7 +116,10 @@
    "match": [
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
-    "\\bso you don'?t have to\\b"
+    "\\bso you don'?t have to\\b",
+    "\\b(mình|tôi) đã (thử|dành|test|để|chi)\\b",
+    "\\btrong \\d+ (ngày|tuần|tháng|năm)\\b",
+    "\\bđể bạn không phải\\b"
    ]
   },
   {
@@ -112,6 +130,7 @@
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
+    "^(tại sao|vì sao|làm sao|làm thế nào|cách nào|khi nào|có nên)\\b",
     "\\?\\s*$"
    ]
   },
@@ -124,7 +143,10 @@
    "match": [
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
-    "\\bused to\\b"
+    "\\bused to\\b",
+    "\\btrước đây\\b.*\\bbây giờ\\b",
+    "\\bđây từng là\\b.*\\bcòn đây là\\b",
+    "\\bsau khi\\b"
    ]
   },
   {
@@ -136,8 +158,9 @@
    "match": [
     "\\b(broke|break|breaking) (it )?down\\b",
     "\\bteardown\\b",
-    "\\banalys(ed|ed|is|e)\\b",
-    "\\bI pulled\\b"
+    "\\banalys(ed|is|e)\\b",
+    "\\bI pulled\\b",
+    "\\b(mổ xẻ|phân tích|bóc tách|soi kỹ)\\b"
    ]
   },
   {
@@ -149,7 +172,8 @@
    "match": [
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
-    "\\btogether\\b"
+    "\\btogether\\b",
+    "\\bkết hợp\\b"
    ]
   },
   {
@@ -162,7 +186,9 @@
     "\\bdo not\\b",
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
-    "\\bstop\\b"
+    "\\bstop\\b",
+    "\\bđừng (đăng|up|bắt đầu|làm|vội)\\b",
+    "\\btrước khi bạn\\b"
    ]
   },
   {
@@ -173,7 +199,8 @@
    "fails_when": "The count must be exact and every item must be different in kind.",
    "match": [
     "^\\d+ \\w+",
-    "\\b(here are|these are) \\d+\\b"
+    "\\b(here are|these are|đây là) \\d+\\b",
+    "\\b\\d+ (cách|điều|bí quyết|bài học|lỗi|mẹo|bước)\\b"
    ]
   },
   {
@@ -186,7 +213,9 @@
     "\\bthis is (the|my)\\b",
     "\\bscreenshot\\b",
     "\\bproof\\b",
-    "\\breceipts?\\b"
+    "\\breceipts?\\b",
+    "\\bđây là (bảng|ảnh|số liệu|bằng chứng|kết quả)\\b",
+    "\\bchụp màn hình\\b"
    ]
   },
   {
@@ -198,7 +227,9 @@
    "match": [
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
-    "\\bburied\\b"
+    "\\bburied\\b",
+    "\\b(hầu như không ai|ít người|hiếm ai) (biết|mở|dùng|để ý)\\b",
+    "\\b(tính năng |bí mật )?(bị ẩn|ẩn giấu)\\b"
    ]
   },
   {
@@ -211,7 +242,10 @@
     "\\bwithout\\b",
     "\\bnever\\b",
     "\\bin one\\b",
-    "\\bzero\\b"
+    "\\bzero\\b",
+    "\\b(mà )?không cần\\b",
+    "\\bchỉ (với|bằng) (1|một)\\b",
+    "\\b0 đồng\\b"
    ]
   },
   {
@@ -224,7 +258,9 @@
     "\\bvs\\.?\\b",
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
-    "\\bsame .* (three|two) ways\\b"
+    "\\bsame .* (three|two) ways\\b",
+    "\\bso với\\b",
+    "\\b(cái nào|bên nào) (hơn|thắng|tốt hơn)\\b"
    ]
   },
   {
@@ -236,7 +272,10 @@
    "match": [
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
-    "\\bthe (real )?reason\\b"
+    "\\bthe (real )?reason\\b",
+    "\\bmọi video .* (đều )?bắt đầu\\b",
+    "\\btất cả bắt đầu\\b",
+    "\\blý do thực sự\\b"
    ]
   },
   {
@@ -249,7 +288,11 @@
     "\\b(this|next) (week|month|year)\\b",
     "\\bis changing\\b",
     "\\bno longer\\b",
-    "\\bas of\\b"
+    "\\bas of\\b",
+    "\\b(tuần|tháng|năm) (này|tới)\\b",
+    "\\bđang thay đổi\\b",
+    "\\bkhông còn .* nữa\\b",
+    "\\btừ ngày\\b"
    ]
   },
   {
@@ -261,7 +304,9 @@
    "match": [
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
-    "\\byou specifically\\b"
+    "\\byou specifically\\b",
+    "^nếu bạn\\b",
+    "\\bdành cho (những )?ai (đang|muốn)\\b"
    ]
   }
  ]

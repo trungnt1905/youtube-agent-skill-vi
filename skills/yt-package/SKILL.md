@@ -4,46 +4,43 @@ description: >-
   Write and lint the title and thumbnail for a YouTube video as one pairing,
   checking truncation, duplication and vagueness before publish. Use for
   "title ideas", "what should I call this", "thumbnail text", "my CTR is
-  bad", packaging, or any request to rename or repackage an existing video.
+  bad", "đặt tiêu đề", "làm thumbnail", "tăng CTR", packaging, or any request
+  to rename or repackage an existing video.
 ---
 
 # yt-package
 
-The title and the thumbnail are ONE unit. Writing them separately is why most packaging fails: the
-thumbnail repeats the title, and half the click surface says the same thing twice.
+Tiêu đề (Title) và Thumbnail là **MỘT cặp thống nhất**. Viết tách rời là lý do khiến phần lớn video thất bại: chữ trên thumbnail lặp lại y hệt tiêu đề, lãng phí mất một nửa diện tích thu hút cú click.
 
-```bash
-python3 title.py --title "..." --thumb "AI RAN IT"
-python3 title.py titles.txt            # one per line, ranked
+```powershell
+python title.py --title "..." --thumb "CHỮ TRÊN ẢNH"
+python title.py titles.txt --thumb "CHỮ TRÊN ẢNH"   # kiểm tra danh sách, xếp hạng
 ```
 
-## Before you write
+*(Trên Windows nếu `python` chưa nhận PATH mới, dùng `"$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"`.)*
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+## Trước khi viết
 
-## Rules the tool enforces, and why
+1. Đọc hồ sơ giọng nói theo thứ tự: `./voice.md` -> `~/.gemini/youtube/voice.md` -> `~/.claude/youtube/voice.md`.
+2. **Không bao giờ tự bịa số liệu, kết quả hoặc nguồn.** Nếu cần con số cụ thể mà chưa có, hãy hỏi người dùng hoặc viết phương án không cần bịa số.
+3. Mặc định dùng tiếng Việt tự nhiên (xưng `mình – bạn / mọi người` nếu có xưng hô trong tiêu đề) khi người dùng làm kênh tiếng Việt.
 
-- **60 characters** is where desktop search truncates, **40** is a mobile home feed. Both are
-  reported because they fail differently: a desktop cut loses the tail, a mobile cut can lose the
-  subject.
-- **The thumbnail must not repeat the title.** Different words, same promise.
-- **Three words maximum on the thumbnail.** At feed size a fourth word is a grey smear.
-- **A number, a name or a date** beats every adjective available to you.
-- **Two all-caps words is the ceiling** before a title reads as spam.
+## Quy tắc `title.py` kiểm tra
 
-## Write ten, keep two
+- **60 ký tự** là ngưỡng bị cắt trên tìm kiếm máy tính, **40 ký tự** là ngưỡng bị cắt trên trang chủ điện thoại. Cắt trên máy tính mất phần đuôi, cắt trên điện thoại có thể mất luôn chủ ngữ chính.
+- **Thumbnail không được lặp lại từ ngữ của tiêu đề.** Dùng chữ khác nhau nhưng cùng trỏ về 1 lời hứa.
+- **Tối đa 3–4 từ ngắn trên thumbnail.** Ở kích thước feed điện thoại, viết dài hơn sẽ thành một vệt chữ nhỏ khó đọc.
+- **1 con số, 1 tên riêng hoặc 1 mốc thời gian** luôn thắng mọi tính từ sáo rỗng ("siêu đỉnh", "tuyệt vời", "bí mật"...).
+- **Tối đa 2 từ VIẾT HOA TOÀN BỘ** trong tiêu đề để tránh cảm giác spam.
 
-Generate ten titles, run them all through `title.py`, show the user the top three with their scores
-and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
-framing, the three words, and what the background has to do to hold contrast at feed size.
+## Viết 10, giữ lại 3
 
-## The gate
+Tạo 10 phương án tiêu đề + gợi ý chữ thumbnail, chạy toàn bộ qua `title.py`, trình bày cho người dùng **3 phương án điểm cao nhất** kèm điểm số và lỗi cụ thể (nếu có) của từng cái. Với phương án tốt nhất, viết luôn **Thumbnail Brief** gồm:
+- Biểu cảm / chủ thể chính
+- Bố cục khung hình (framing)
+- 2–4 từ chữ đặt trên ảnh
+- Cách xử lý nền để giữ độ tương phản rõ nét khi thu nhỏ trên điện thoại
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## Cổng xác nhận
+
+Không tự động đăng. Kết thúc bằng một block để người dùng copy và câu hỏi cuối: **Chốt dùng phương án nào, hay muốn đổi hướng khác?**

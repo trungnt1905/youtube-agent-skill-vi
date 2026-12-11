@@ -14,16 +14,25 @@ the pause was and how much the vocabulary changes across it. It is a first draft
 summariser.
 """
 import json, os, re, sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
 from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
 
-STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
-           "you your i my we our they them he she but so if then than there here what which who how "
-           "when where why not no yes do does did just really very like about into over out up down "
-           "can could will would should have has had get got make made go going went one two".split())
+STOP = set((
+    "the a an of for to in on and or is are was were be been with this that it as at by from "
+    "you your i my we our they them he she but so if then than there here what which who how "
+    "when where why not no yes do does did just really very like about into over out up down "
+    "can could will would should have has had get got make made go going went one two "
+    "và là của cho trong trên với về những các một này đó cách làm sao tại gì khi để thì mà "
+    "bạn mình tôi chúng ta mọi người anh em nó họ đây kia nếu nhưng vì nên hay hoặc đã đang sẽ "
+    "rất khá quá luôn nữa thôi nhé nha ạ ừ à ờ"
+).split())
 
 def keywords(text):
-    return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
+    return {w for w in re.findall(r"[^\W\d_']{2,}", text.lower()) if w not in STOP}
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
@@ -64,7 +73,7 @@ def main():
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
     if as_json:
-        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1)); return
+        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1, ensure_ascii=False)); return
     print()
     for c in chapters: print(f"  {c['label']} {c['draft_title']}")
     print(f"\n  {len(chapters)} chapters"

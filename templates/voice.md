@@ -1,33 +1,32 @@
 # voice.md
 
-Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
-minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
-the words out loud and a script in the wrong voice is unreadable on camera.
+Copy file này ra `~/.gemini/youtube/voice.md` (hoặc giữ ngay `voice.md` trong thư mục làm việc) rồi điền thông tin của bạn. Mọi skill YouTube đều sẽ đọc file này trước khi viết để kịch bản và câu chữ khớp đúng giọng nói thật của bạn ngoài đời.
 
-## Who I am talking to
+## Chủ đề kênh & đối tượng người xem
 
-One person. Name them properly - not "creators", but "someone with under a thousand subs who has
-made nine videos and cannot work out why none of them break 400 views".
+Định vị thật cụ thể 1 người xem điển hình (không ghi chung chung kiểu "mọi người").
+Ví dụ: *"Người đi làm văn phòng muốn học cách dùng AI tự động hóa công việc hàng ngày nhưng không biết code."*
 
-## How I actually talk
+## Cách mình nói chuyện thật ngoài đời
 
-Paste the transcript of your best-performing video here, or three of them. Not what you wish you
-sounded like.
+Dán vào đây transcript của 1–3 video bạn thấy tự nhiên nhất (hoặc đoạn ghi âm bạn nói chuyện bình thường). Nếu chưa có video nào, mô tả nhịp nói: nhanh hay chậm, nghiêm túc hay gần gũi, xưng hô thế nào.
 
-## Words I never use
+## Những từ/câu KHÔNG BAO GIỜ dùng
 
-The ones that are not mine. Be specific: "unlock", "game-changer", "dive in", "let's get into it".
+Liệt kê những câu sáo rỗng bạn ghét hoặc không hợp miệng bạn.
+Ví dụ: "Xin chào mọi người đã quay trở lại với kênh...", "siêu phẩm", "đỉnh cao", "bùng nổ", "thần thánh", "bí mật động trời", "đừng quên like và subscribe".
 
-## Words I do use
+## Câu cửa miệng / từ hay dùng
 
-Your tics. The phrases that are yours. Keep them.
+Những từ nối, cách nhấn nhá hoặc thói quen nói chuyện riêng của bạn (giữ lại để kịch bản đọc lên không bị sượng).
 
-## What I will not claim
+## Điều KHÔNG BAO GIỜ nhận bừa / bịa
 
-Numbers I cannot show, results that are not mine, tools I have not used. Write them down so the
-skills refuse them for you instead of you catching it in the edit.
+Số liệu chưa kiểm chứng, kết quả không phải của bạn, công cụ bạn chưa tự tay dùng thử. Ghi rõ vào đây để AI tuyệt đối không tự bịa.
 
-## My format
+## Định dạng video của mình
 
-Length, how a video opens, whether there is an intro, whether you swear, whether you appear on
-camera, what the desk looks like.
+- Độ dài mục tiêu (VD: 6–10 phút hoặc Shorts 45 giây)
+- Có lộ mặt trước camera hay quay màn hình / voice-over?
+- Có intro nhạc/logo đầu video không? (Khuyến nghị: không, vào thẳng hook)
+- Cách xưng hô mặc định: **mình – bạn / mọi người**
